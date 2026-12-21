@@ -80,8 +80,8 @@
   );
   /* --theme-image: transparent; */
   --theme-image: var(--md-surface-container-lowest);
-  /* Hairline so light-edged images don't dissolve into the page */
-  --theme-image-edge: rgb(from var(--md-on-surface) r g b / 10%);
+  /* Light border so images don't dissolve into the page */
+  --theme-image-edge: rgb(from var(--md-on-surface) r g b / 30%);
   --theme-box: var(--md-surface-container);
 
   /* Avoids --theme-box: equals --theme-sidebar-bg, vanishes in drawer */

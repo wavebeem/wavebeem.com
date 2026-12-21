@@ -18,7 +18,7 @@ export function render(data) {
     {
       title: "wavebeem",
       description:
-        "The website of Sage! Web developer, video game lover, and official representative of the color green.",
+        "The website of Sage! Web developer, video game lover, and CEO of the color green.",
     },
     html`
       <article class="page">
@@ -37,8 +37,7 @@ export function render(data) {
 
           <p>
             I'm <a href="/bio/">Sage</a> (they/them), aka <q>wavebeem</q>. I'm a
-            video game obsessed web developer and an official representative of
-            the color green.
+            video game obsessed web developer and CEO of the color green.
           </p>
 
           <div class="clearfix"></div>
@@ -62,15 +61,15 @@ export function render(data) {
             <a class="button" href="/blog/">More blog posts &rarr;</a>
           </p>
 
-          <h2>Projects</h2>
+          <h2>Featured projects</h2>
 
-          <figure>
+          <figure data-size="large">
             <img
               loading="eager"
               src="/projects/assets/pkmn.webp"
               alt=""
-              width="2560"
-              height="1440"
+              width="1680"
+              height="1050"
             />
             <figcaption>
               <div>
@@ -84,7 +83,47 @@ export function render(data) {
                 A Pokémon web app with
                 <a href="https://plausible.io/pkmn.help?period=12mo"
                   >nearly 5 million visits a year</a
-                >&mdash;developed by me since 2013.
+                >.
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure data-size="large">
+            <img
+              loading="eager"
+              src="/projects/assets/candy.webp"
+              alt=""
+              width="1280"
+              height="1024"
+            />
+            <figcaption>
+              <div>
+                <strong>
+                  <a href="https://candy.wavebeem.com">CANDY.CSS</a>
+                </strong>
+              </div>
+              <div>
+                Web 2.0 charm, modern CSS. Buttons you'll want to click.
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure data-size="large">
+            <img
+              loading="lazy"
+              src="/projects/assets/jpeg.webp"
+              alt=""
+              width="1024"
+              height="1833"
+            />
+            <figcaption>
+              <div>
+                <strong>
+                  <a href="https://jpeg.wavebeem.com/">THE JPEG ZONE</a>
+                </strong>
+              </div>
+              <div>
+                Create <q>deep fried</q> images using extreme JPEG compression.
               </div>
             </figcaption>
           </figure>
