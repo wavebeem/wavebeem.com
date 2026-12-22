@@ -1,11 +1,31 @@
+// src/lib/html.js
 import { html as ultraHtml } from "ultrahtml";
 
-// Eleventy's watch mode can load this module more than once (cache busting), so
-// `instanceof` fails across copies. A global symbol survives that.
 const isSafeHtml = Symbol.for("wavebeem.isSafeHtml");
 
+function renderArg(val) {
+  if (val?.[isSafeHtml]) {
+    return val.value;
+  }
+  if (Array.isArray(val)) {
+    return val.map(renderArg).join("");
+  }
+  // Escape plain strings/numbers by letting ultrahtml serialize a single value
+  return ultraHtml`${val}`.value;
+}
+
+function normalize(val) {
+  if (val?.[isSafeHtml]) {
+    return ultraHtml([val.value]);
+  }
+  if (Array.isArray(val)) {
+    return ultraHtml([val.map(renderArg).join("")]);
+  }
+  return val;
+}
+
 export function unsafeHtml(value) {
-  if (!(typeof value === "string")) {
+  if (typeof value !== "string") {
     throw new Error(`expected string, got ${typeof value}`);
   }
   const res = ultraHtml([value]);
@@ -14,7 +34,7 @@ export function unsafeHtml(value) {
 }
 
 export function html(strings, ...values) {
-  const res = ultraHtml(strings, ...values);
+  const res = ultraHtml(strings, ...values.map(normalize));
   res[isSafeHtml] = true;
   return res;
 }

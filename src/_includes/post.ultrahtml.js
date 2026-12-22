@@ -61,5 +61,5 @@ export function render(data) {
         </ul>
       </footer>
     </article>
-  `.html;
+  `;
 }

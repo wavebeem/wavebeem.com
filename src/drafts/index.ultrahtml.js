@@ -18,5 +18,5 @@ export function render(data) {
     <section class="menu">
       ${posts.map((post) => html`<a href="${post.url}">${post.title}</a>`)}
     </section>
-  `.html;
+  `;
 }

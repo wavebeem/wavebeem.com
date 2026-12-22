@@ -96,14 +96,14 @@ export function render(data) {
       </head>
       <body>
         <a href="#main" class="skip-link">Skip to main content</a>
-        ${header()}
+        ${header(data)}
         <div class="page-shell">
-          ${sidebar()}
+          ${sidebar(data)}
           <div class="content">
             <main class="main" id="main">${unsafeHtml(data.content)}</main>
-            ${footer()}
+            ${footer(data)}
           </div>
         </div>
       </body>
-    </html>`.html;
+    </html>`;
 }

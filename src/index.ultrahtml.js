@@ -188,5 +188,5 @@ export function render(data) {
         </p>
       </section>
     </article>
-  `.html;
+  `;
 }

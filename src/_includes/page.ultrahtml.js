@@ -12,5 +12,5 @@ export function render(data) {
       </header>
       <section class="page-body">${unsafeHtml(data.content)}</section>
     </article>
-  `.html;
+  `;
 }

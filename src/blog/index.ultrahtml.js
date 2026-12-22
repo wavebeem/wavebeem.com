@@ -26,16 +26,16 @@ export function render(data) {
       ([year, yearPosts]) => html`
         <h2>${year}</h2>
         ${yearPosts.map(
-            (post) => html`
-              <a class="infobox" href="${post.url}">
-                <span class="heading">${post.title}</span>
-                <span class="description"
-                  >${unsafeHtml(renderMarkdownInline(post.description))}</span
-                >
-              </a>
-            `,
-          )}
+          (post) => html`
+            <a class="infobox" href="${post.url}">
+              <span class="heading">${post.title}</span>
+              <span class="description"
+                >${unsafeHtml(renderMarkdownInline(post.description))}</span
+              >
+            </a>
+          `,
+        )}
       `,
     )}
-  `.html;
+  `;
 }
