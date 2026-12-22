@@ -82,7 +82,10 @@
     var(--md-primary-fixed-dim)
   );
   /* --theme-image: transparent; */
-  --theme-image: var(--md-surface-container-lowest);
+  --theme-image: light-dark(
+    var(--md-surface-container-lowest),
+    var(--md-inverse-surface)
+  );
   /* Light border so images don't dissolve into the page */
   --theme-image-edge: rgb(from var(--md-on-surface) r g b / 5%);
   --theme-box: var(--md-surface-container);

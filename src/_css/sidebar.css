@@ -22,6 +22,10 @@
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
+
+  @media (width >= 70rem) {
+    margin-top: 42px;
+  }
 }
 
 .sidebar-divider {

@@ -13,6 +13,10 @@
   isolation: isolate;
 
   border-radius: var(--rounded-pill);
+
+  @media (width >= 70rem) {
+    top: -24px;
+  }
 }
 
 .avatar {

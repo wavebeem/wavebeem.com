@@ -65,7 +65,7 @@
 
   /* Persistent desktop sidebar width: fits the logo + theme selector
      row (sidebar.js) side by side without wrapping */
-  --sidebar-width: 18rem;
+  --sidebar-width: 16rem;
 
   --link-underline-offset: calc(1em / 8);
   --link-underline-thickness: 1px;
