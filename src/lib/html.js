@@ -6,13 +6,20 @@ const isSafeHtml = Symbol.for("wavebeem.isSafeHtml");
 
 class SafeHtml {
   constructor(html) {
-    this.html = html;
+    this.html = String(html);
+    Object.freeze(this);
   }
+
   get [isSafeHtml]() {
     return true;
   }
+
   toString() {
     return this.html;
+  }
+
+  [Symbol.toPrimitive]() {
+    return this.toString();
   }
 }
 

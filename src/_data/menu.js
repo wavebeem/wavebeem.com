@@ -1,15 +1,24 @@
 import { icons } from "../lib/icons.js";
 
+/**
+ * @param {string} title
+ * @param {string} url
+ * @param {SafeHtml} icon
+ */
+function item(title, url, icon) {
+  return { title, url, icon };
+}
+
 export const groups = [
   [
-    { title: "Home", url: "/", icon: icons.navHome },
+    item("Home", "/", icons.navHome),
 
-    { title: "Blog", url: "/blog/", icon: icons.navBlog },
-    { title: "Art", url: "/art/", icon: icons.navArt },
-    { title: "Projects", url: "/projects/", icon: icons.navProjects },
+    item("Blog", "/blog/", icons.navBlog),
+    item("Art", "/art/", icons.navArt),
+    item("Projects", "/projects/", icons.navProjects),
 
-    { title: "About", url: "/about/", icon: icons.navAbout },
-    { title: "Shrines", url: "/shrines/", icon: icons.navShrines },
-    { title: "Extras", url: "/extras/", icon: icons.navExtras },
+    item("About", "/about/", icons.navAbout),
+    item("Shrines", "/shrines/", icons.navShrines),
+    item("Extras", "/extras/", icons.navExtras),
   ],
 ];

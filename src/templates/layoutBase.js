@@ -32,12 +32,12 @@ export function layoutBase({ title, description = "" }, ...children) {
         <!-- Keep in sync with --md-primary in md-tokens.css. -->
         <meta
           name="theme-color"
-          content="#c6edbd"
+          content="#ffffff"
           media="(prefers-color-scheme: light)"
         />
         <meta
           name="theme-color"
-          content="#224320"
+          content="#0a1009"
           media="(prefers-color-scheme: dark)"
         />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -53,31 +53,31 @@ export function layoutBase({ title, description = "" }, ...children) {
           as="font"
           type="font/woff2"
           href="/fonts/PPMori-Regular.woff2"
-          crossorigin
+          crossorigin="anonymous"
         />
         <link
           rel="preload"
           as="font"
           type="font/woff2"
           href="/fonts/PPMori-Semibold.woff2"
-          crossorigin
+          crossorigin="anonymous"
         />
         <link
           rel="preload"
           as="font"
           type="font/woff2"
           href="/fonts/BigShoulders-SemiBold.woff2"
-          crossorigin
+          crossorigin="anonymous"
         />
         <link
           rel="preload"
           as="font"
           type="font/woff2"
           href="/fonts/ShantellSans-Italic-400.woff2"
-          crossorigin
+          crossorigin="anonymous"
         />
-        <meta name="og:title" content="${title}" />
-        <meta name="og:description" content="${description}" />
+        <meta property="og:title" content="${title}" />
+        <meta property="og:description" content="${description}" />
         <meta property="og:type" content="website" />
         <meta name="description" content="${description}" />
         <title>${title}</title>
