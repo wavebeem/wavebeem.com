@@ -41,10 +41,25 @@ export function render(data) {
             video game obsessed web developer and CEO of the color green.
           </p>
 
-          <div class="clearfix"></div>
+          <!-- Bring this back if right-heavy content returns -->
+          <!-- <div class="clearfix"></div> -->
         </header>
 
         <section class="page-body">
+          <h2>Open to work</h2>
+
+          <p>
+            I would love to be the next <em>Frontend Engineer</em> working on
+            your <em>Design System</em> or <em>Frontend Platform</em>. I have
+            <strong>14 years of experience</strong>, and I'm seeking
+            remote/hybrid roles out of Portland, Oregon.
+            <a href="/contact/">Let's get in touch</a>.
+          </p>
+
+          <p>
+            <a class="button" href="/resume/">View resume &rarr;</a>
+          </p>
+
           <h2>Recent posts</h2>
 
           ${posts.map(
