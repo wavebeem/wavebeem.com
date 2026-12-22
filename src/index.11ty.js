@@ -65,6 +65,7 @@ export function render(data) {
 
           <figure data-size="large">
             <img
+              data-border
               loading="eager"
               src="/projects/assets/pkmn.webp"
               alt=""
@@ -90,6 +91,7 @@ export function render(data) {
 
           <figure data-size="large">
             <img
+              data-border
               loading="eager"
               src="/projects/assets/candy.webp"
               alt=""
@@ -110,6 +112,7 @@ export function render(data) {
 
           <figure data-size="large">
             <img
+              data-border
               loading="lazy"
               src="/projects/assets/jpeg.webp"
               alt=""
