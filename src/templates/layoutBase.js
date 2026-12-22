@@ -73,7 +73,7 @@ export function layoutBase({ title, description = "" }, ...children) {
           rel="preload"
           as="font"
           type="font/woff2"
-          href="/fonts/ShantellSans-italic-400.woff2"
+          href="/fonts/ShantellSans-Italic-400.woff2"
           crossorigin
         />
         <meta name="og:title" content="${title}" />

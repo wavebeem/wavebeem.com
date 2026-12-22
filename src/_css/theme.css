@@ -64,7 +64,10 @@
   --theme-emphasis-text: var(--md-custom-emphasis);
 
   --theme-divider: var(--md-outline-variant);
-  --theme-divider-decorative: var(--md-surface-container-high);
+  --theme-divider-decorative: light-dark(
+    var(--md-surface-container-high),
+    var(--md-surface-container-highest)
+  );
   --theme-border: var(--md-outline);
   --theme-border-faint: rgb(from var(--md-outline) r g b / 16%);
 
@@ -91,10 +94,7 @@
   /* Same --theme-box collision as --theme-card */
   --theme-icon-button-badge: var(--md-secondary-container);
   --theme-icon-button-badge-text: var(--md-on-secondary-container);
-  --theme-card: light-dark(
-    var(--md-surface-container),
-    var(--md-surface-container-low)
-  );
+  --theme-card: var(--md-surface-container);
   --theme-card-text: var(--md-on-surface);
 
   /* M3: "on" color at varying opacity, 8% hover / 10% focus+press.

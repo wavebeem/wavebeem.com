@@ -165,6 +165,7 @@ pre {
   font-size: inherit;
   font-size-adjust: var(--font-body-adjust);
   font-weight: 500;
+  font-size: 0.9em;
   padding: 0 2px;
   baseline-shift: center;
   border-radius: var(--rounded-xsmall);

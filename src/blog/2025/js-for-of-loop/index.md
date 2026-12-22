@@ -179,7 +179,7 @@ for (let i = 0; i < DATA.length; i++) {
 ## "for...of" has been supported natively for nearly a decade
 
 [September 2016](https://caniuse.com/es6) is when the last\* browser (Safari),
-impelmented ES2015, 8.5 years ago at the time of writing.
+implemented ES2015, 8.5 years ago at the time of writing.
 
 Because ES2015 introduced the iterator protocol and generators, and `for...of`
 integrates with them natively, there was some concern about needing to use

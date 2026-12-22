@@ -5,7 +5,7 @@
     "Consolas", "Liberation Mono", "Courier New", monospace;
   --font-body: "PP Mori", var(--font-fallback-main);
   --font-heading: "Big Shoulders", var(--font-fallback-main);
-  --font-mono: "Iosevka Extended", var(--font-fallback-mono);
+  --font-mono: "IBM Plex Mono", var(--font-fallback-mono);
   --font-emphasis: "Shantell Sans", var(--font-body);
   /* Adjust this to make other fonts match the body font */
   --font-body-adjust: 0.47;

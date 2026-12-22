@@ -19,7 +19,7 @@
 }
 
 @font-face {
-  font-family: "Iosevka Extended";
+  font-family: "IBM Plex Mono";
   src: url("/fonts/Iosevka-Extended.woff2") format("woff2");
   font-display: swap;
 }
@@ -46,8 +46,8 @@
   --font-sans: "PP Mori", var(--font-fallback-sans);
   --font-heading: "Big Shoulders", var(--font-sans);
   --font-mono:
-    "Iosevka Extended", ui-monospace, "Cascadia Code", "SFMono-Regular",
-    "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace;
+    "IBM Plex Mono", ui-monospace, "Cascadia Code", "SFMono-Regular", "Menlo",
+    "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace;
   /* Merriweather x-height, so code lines up with body text */
   --font-serif-adjust: 0.555;
 
