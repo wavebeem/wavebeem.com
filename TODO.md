@@ -1,18 +1,5 @@
 # TODO
 
-## Tech stuff
-
-### ultrahtml
-
-Hand-rolled HTML helper is silly. Use ultrahtml, the stable library behind
-Astro.
-
-### Use actual eleventy layouts
-
-Pure functions seem cool, but they don't get easy access to the Eleventy data
-cascade. While the cascade rules can be quite annoying, its global watching and
-promise resolution are super cool.
-
 ## High priority
 
 ### Fix webp image watcher
@@ -22,10 +9,6 @@ It seems to not be firing on Windows or something?
 ### Update photo
 
 Optimize resolution and colors.
-
-### Update brand image assets
-
-Logo and favicon and shit.
 
 ### Remap component names to better match M3
 

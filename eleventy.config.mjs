@@ -14,7 +14,7 @@ export default function configureEleventy(eleventyConfig) {
     delimiters: "~~~eleventy-no-frontmatter~~~",
   });
 
-  eleventyConfig.addExtension("ultrahtml.js", {
+  eleventyConfig.addExtension("html.js", {
     key: "11ty.js",
     compileOptions: {
       permalink: "raw",
@@ -25,11 +25,7 @@ export default function configureEleventy(eleventyConfig) {
       };
     },
   });
-  eleventyConfig.addTemplateFormats(["ultrahtml.js"]);
-  // eleventyConfig.addLayoutAlias("base", "base.ultrahtml.js");
-  // eleventyConfig.addLayoutAlias("page", "page.ultrahtml.js");
-  // eleventyConfig.addLayoutAlias("post", "post.ultrahtml.js");
-  // eleventyConfig.addLayoutAlias("resume", "resume.ultrahtml.js");
+  eleventyConfig.addTemplateFormats(["html.js"]);
 
   eleventyConfig.addExtension("lightning.css", {
     outputFileExtension: "css",
@@ -41,6 +37,7 @@ export default function configureEleventy(eleventyConfig) {
   eleventyConfig.ignores.add("src/_css/**");
   eleventyConfig.addWatchTarget("./src/_css/");
 
+  eleventyConfig.addWatchTarget("./src/static/");
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
   eleventyConfig.addPassthroughCopy("src/**/assets/**/*");
 

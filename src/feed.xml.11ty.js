@@ -18,7 +18,7 @@ export function render(data) {
     description: "sage's domain",
     id: `${origin}/`,
     link: `${origin}/`,
-    language: "en",
+    language: "en-US",
     updated: toLocalDate(posts[0].date),
     author: {
       name: "sage fennel mock",

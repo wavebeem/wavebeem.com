@@ -11,7 +11,7 @@ export function render(data) {
   const maskChevronDown = dataUri("image/svg+xml", rawSvg("chevron-down"));
 
   return html`<!doctype html>
-    <html lang="en">
+    <html lang="en-US">
       <head>
         <meta charset="UTF-8" />
         <style>
