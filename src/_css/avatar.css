@@ -10,6 +10,7 @@
   padding: var(--avatar-padding);
   display: flex;
   position: relative;
+  isolation: isolate;
 
   border-radius: var(--rounded-pill);
 }
@@ -20,6 +21,19 @@
   height: var(--avatar-size);
   box-sizing: content-box;
   outline: none;
+}
+
+.avatar-blend {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: circle(calc(50% - 0px));
+  color-scheme: light only;
+  background-color: var(--theme-card);
+  mix-blend-mode: color;
+  pointer-events: none;
+  mask: url("/photo.webp");
+  mask-size: cover;
 }
 
 @media (width <= 50rem) {

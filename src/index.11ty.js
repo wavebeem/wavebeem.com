@@ -24,6 +24,7 @@ export function render(data) {
       <article class="page">
         <header>
           <picture class="avatar-wrapper">
+            <div class="avatar-blend"></div>
             <img
               class="avatar"
               alt=""
