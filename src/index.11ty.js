@@ -37,8 +37,9 @@ export function render(data) {
           <h1>Hello!</h1>
 
           <p>
-            I'm <a href="/bio/">Sage</a> (they/them), aka <q>wavebeem</q>. I'm a
-            video game obsessed web developer and CEO of the color green.
+            I'm <a href="/bio/">Sage</a> <small>(they/them)</small> a.k.a
+            <em>wavebeem</em>. I'm a video game obsessed web developer and CEO
+            of the color green.
           </p>
 
           <!-- Bring this back if right-heavy content returns -->
