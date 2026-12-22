@@ -1,9 +1,9 @@
-import { html } from "../lib/html.js";
-import { layoutPage } from "../templates/layoutPage.js";
 import { compare } from "../lib/compare.js";
+import { html } from "../lib/html.js";
 
 export const data = {
-  layout: false,
+  layout: "page",
+  title: "Toybox",
   eleventyExcludeFromCollections: true,
 };
 
@@ -16,24 +16,20 @@ export function render(data) {
       url: entry.url,
     }));
 
-  return layoutPage(
-    { title: "Toybox" },
-    html`
-      <p>
-        A silly little collection of toys and jokes made specifically for the
-        web.
-      </p>
+  return html`
+    <p>
+      A silly little collection of toys and jokes made specifically for the web.
+    </p>
 
-      <p><a class="button" href="/subscribe/">Subscribe</a></p>
+    <p><a class="button" href="/subscribe/">Subscribe</a></p>
 
-      ${posts.map(
-        (post) => html`
-          <a class="infobox" href="${post.url}">
-            <span class="heading">${post.title}</span>
-            <span class="description">${post.description}</span>
-          </a>
-        `,
-      )}
-    `,
-  ).html;
+    ${posts.map(
+      (post) => html`
+        <a class="infobox" href="${post.url}">
+          <span class="heading">${post.title}</span>
+          <span class="description">${post.description}</span>
+        </a>
+      `,
+    )}
+  `;
 }

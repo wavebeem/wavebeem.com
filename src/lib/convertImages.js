@@ -7,9 +7,12 @@ import { setTimeout as sleep } from "node:timers/promises";
 // sharp's native binding load is most of its startup cost, and most builds
 // convert zero images (nothing new since the last run). Load it lazily so
 // that common case skips paying for it.
+/** @type {Promise<import("sharp")>} */
 let sharpPromise;
-function loadSharp() {
-  return (sharpPromise ??= import("sharp").then((mod) => mod.default));
+async function loadSharp() {
+  sharpPromise ??= import("sharp");
+  const { default: sharp } = await sharpPromise;
+  return sharp;
 }
 
 const largeFileBytes = 500 * 1024;

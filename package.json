@@ -3,9 +3,6 @@
   "private": true,
   "type": "module",
   "version": "1.0.0",
-  "engines": {
-    "node": ">=22.12.0"
-  },
   "scripts": {
     "upgrade": "npm-check -u",
     "dev": "node scripts/cli.js dev",
@@ -18,14 +15,14 @@
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.6",
-    "escape-html": "^1.0.3",
     "feed": "^6.0.0",
     "lightningcss": "^1.33.0",
     "lucide-static": "^1.31.0",
     "markdown-it": "^14.3.1",
     "markdown-it-prism": "^4.0.0",
     "prismjs": "^1.30.0",
-    "sharp": "^0.35.3"
+    "sharp": "^0.35.3",
+    "ultrahtml": "^1.7.0"
   },
   "devDependencies": {
     "@materialx/material-color-utilities": "^0.4.8",

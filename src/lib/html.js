@@ -1,47 +1,27 @@
-import escapeHtmlLib from "escape-html";
+import { html as ultraHtml } from "ultrahtml";
 
 // Eleventy's watch mode can load this module more than once (cache busting), so
 // `instanceof` fails across copies. A global symbol survives that.
 const isSafeHtml = Symbol.for("wavebeem.isSafeHtml");
 
-class SafeHtml {
-  constructor(html) {
-    this.html = String(html);
-    Object.freeze(this);
-  }
-
-  get [isSafeHtml]() {
-    return true;
-  }
-
-  toString() {
-    return this.html;
-  }
-
-  [Symbol.toPrimitive]() {
-    return this.toString();
-  }
-}
-
 export function unsafeHtml(value) {
-  return new SafeHtml(value ?? "");
-}
-
-function stringifyValue(value) {
-  if (value?.[isSafeHtml]) {
-    return value.html;
+  if (!(typeof value === "string")) {
+    throw new Error(`expected string, got ${typeof value}`);
   }
-  if (Array.isArray(value)) {
-    return value.map(stringifyValue).join("");
-  }
-  if (value == null || value === false) {
-    return "";
-  }
-  return escapeHtmlLib(String(value));
+  const res = ultraHtml([value]);
+  res[isSafeHtml] = true;
+  return res;
 }
 
 export function html(strings, ...values) {
-  return new SafeHtml(
-    String.raw({ raw: strings }, ...values.map(stringifyValue)),
-  );
+  const res = ultraHtml(strings, ...values);
+  res[isSafeHtml] = true;
+  return res;
+}
+
+export function unwrapHtml(value) {
+  if (value?.[isSafeHtml]) {
+    return value.value;
+  }
+  return value;
 }

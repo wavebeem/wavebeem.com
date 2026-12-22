@@ -1,4 +1,4 @@
 {
   "title": "Resume",
-  "layout": "resume.11ty.js"
+  "layout": "resume"
 }

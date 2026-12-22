@@ -1,11 +1,11 @@
-import { html } from "../lib/html.js";
+import { html, unsafeHtml } from "../lib/html.js";
 import { dataUri } from "../lib/dataUri.js";
 import { rawSvg } from "../lib/rawSvg.js";
-import { header } from "./header.js";
-import { sidebar } from "./sidebar.js";
-import { footer } from "./footer.js";
+import { header } from "../templates/header.js";
+import { sidebar } from "../templates/sidebar.js";
+import { footer } from "../templates/footer.js";
 
-export function layoutBase({ title, description = "" }, ...children) {
+export function render(data) {
   const maskWavyH = dataUri("image/svg+xml", rawSvg("divider-wavy-h"));
   const maskWavyV = dataUri("image/svg+xml", rawSvg("divider-wavy-v"));
   const maskChevronDown = dataUri("image/svg+xml", rawSvg("chevron-down"));
@@ -76,11 +76,11 @@ export function layoutBase({ title, description = "" }, ...children) {
           href="/fonts/ShantellSans-Italic-400.woff2"
           crossorigin="anonymous"
         />
-        <meta property="og:title" content="${title}" />
-        <meta property="og:description" content="${description}" />
+        <meta property="og:title" content="${data.title}" />
+        <meta property="og:description" content="${data.description}" />
         <meta property="og:type" content="website" />
-        <meta name="description" content="${description}" />
-        <title>${title}</title>
+        <meta name="description" content="${data.description}" />
+        <title>${data.title}</title>
         <meta name="author" content="wavebeem" />
         <meta
           name="generator"
@@ -100,10 +100,10 @@ export function layoutBase({ title, description = "" }, ...children) {
         <div class="page-shell">
           ${sidebar()}
           <div class="content">
-            <main class="main" id="main">${children}</main>
+            <main class="main" id="main">${unsafeHtml(data.content)}</main>
             ${footer()}
           </div>
         </div>
       </body>
-    </html> `;
+    </html>`.html;
 }

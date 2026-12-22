@@ -13,6 +13,19 @@ export default function configureEleventy(eleventyConfig) {
     delimiters: "~~~eleventy-no-frontmatter~~~",
   });
 
+  eleventyConfig.addExtension("11ty.js", {
+    key: "11ty.js",
+    compileOptions: {
+      permalink: "raw",
+    },
+    compile() {
+      return async function (data) {
+        const result = await this.defaultRenderer(data);
+        return result?.html ?? result;
+      };
+    },
+  });
+
   eleventyConfig.addExtension("11ty.css", {
     outputFileExtension: "css",
     compile: compileCss,
