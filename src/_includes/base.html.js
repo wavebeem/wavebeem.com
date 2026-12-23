@@ -40,8 +40,12 @@ export function render(data) {
           content="#0a1009"
           media="(prefers-color-scheme: dark)"
         />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="icon" sizes="32x32" href="/favicon.png" />
+        <link
+          rel="icon"
+          href="${data.hashes.faviconSvg}"
+          type="image/svg+xml"
+        />
+        <link rel="icon" sizes="32x32" href="${data.hashes.faviconPng}" />
         <link
           rel="alternate"
           type="application/atom+xml"
