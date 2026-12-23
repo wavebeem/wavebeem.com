@@ -2,9 +2,8 @@ import { html } from "../lib/html.js";
 import { icons } from "../lib/icons.js";
 import { logo } from "./logo.js";
 import { themeSelect } from "./themeSelect.js";
-import { groups } from "../_data/menu.js";
 
-export function header() {
+export function header(data) {
   return html`
     <header class="header">
       <div class="header-content">
@@ -25,7 +24,7 @@ export function header() {
         </form>
         <div class="nav-menu-content">
           <nav aria-label="Primary">
-            ${groups.map(
+            ${data.menu.groups.map(
               (group) => html`
                 <div class="nav-group">
                   ${group.map(

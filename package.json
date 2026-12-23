@@ -3,11 +3,9 @@
   "private": true,
   "type": "module",
   "version": "1.0.0",
-  "engines": {
-    "node": ">=22.12.0"
-  },
   "scripts": {
-    "upgrade": "npm-check -u",
+    "upgrade:major": "npx --yes npm-check-updates -i",
+    "upgrade:minor": "npx --yes npm-check-updates -i --target minor",
     "dev": "node scripts/cli.js dev",
     "post": "node scripts/post.js",
     "prebuild": "npm run format:check",
@@ -17,19 +15,18 @@
     "format:check": "prettier --check --cache ."
   },
   "dependencies": {
-    "@11ty/eleventy": "^3.1.6",
+    "@11ty/eleventy": "^3.1.8",
     "escape-html": "^1.0.3",
     "feed": "^6.0.0",
     "lightningcss": "^1.33.0",
-    "lucide-static": "^1.31.0",
-    "markdown-it": "^14.3.1",
+    "lucide-static": "^1.92.0",
+    "markdown-it": "^14.3.4",
     "markdown-it-prism": "^4.0.0",
     "prismjs": "^1.30.0",
-    "sharp": "^0.35.3"
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@materialx/material-color-utilities": "^0.4.8",
-    "npm-check": "^6.0.1",
-    "prettier": "^3.9.6"
+    "prettier": "^3.10.3"
   }
 }

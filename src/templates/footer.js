@@ -1,13 +1,11 @@
 import { html } from "../lib/html.js";
-import { groups } from "../_data/menu.js";
-import { site } from "../_data/site.js";
 
-export function footer() {
+export function footer(data) {
   return html`
     <footer class="footer" id="footer">
       <div class="divider-wavy"></div>
       <nav class="footer-menu" aria-label="Footer">
-        ${groups.map(
+        ${data.menu.groups.map(
           (group) => html`
             <ul>
               ${group.map(
@@ -23,8 +21,9 @@ export function footer() {
       </nav>
       <div>
         <small>
-          &copy; ${site.foundedYear}&ndash;${site.buildDate.getFullYear()}
-          ${site.name}
+          &copy;
+          ${data.site.foundedYear}&ndash;${data.site.buildDate.getFullYear()}
+          ${data.site.name}
         </small>
       </div>
     </footer>

@@ -1,23 +1,18 @@
-import escapeHtmlLib from "escape-html";
+import escapeHtml from "escape-html";
 
 // Eleventy's watch mode can load this module more than once (cache busting), so
 // `instanceof` fails across copies. A global symbol survives that.
 const isSafeHtml = Symbol.for("wavebeem.isSafeHtml");
 
-class SafeHtml {
-  constructor(html) {
-    this.html = html;
-  }
-  get [isSafeHtml]() {
-    return true;
-  }
-  toString() {
-    return this.html;
-  }
+function makeSafe(html) {
+  return Object.freeze({ [isSafeHtml]: true, html });
 }
 
 export function unsafeHtml(value) {
-  return new SafeHtml(value ?? "");
+  if (typeof value !== "string") {
+    throw new Error(`expected string, got ${typeof value}`);
+  }
+  return makeSafe(value);
 }
 
 function stringifyValue(value) {
@@ -30,11 +25,16 @@ function stringifyValue(value) {
   if (value == null || value === false) {
     return "";
   }
-  return escapeHtmlLib(String(value));
+  return escapeHtml(String(value));
 }
 
 export function html(strings, ...values) {
-  return new SafeHtml(
-    String.raw({ raw: strings }, ...values.map(stringifyValue)),
-  );
+  return makeSafe(String.raw({ raw: strings }, ...values.map(stringifyValue)));
+}
+
+export function unwrapHtml(value) {
+  if (value?.[isSafeHtml]) {
+    return value.html;
+  }
+  return value;
 }

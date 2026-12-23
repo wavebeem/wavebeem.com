@@ -3,21 +3,37 @@
     display: flex;
     flex-direction: row !important;
     flex-wrap: wrap;
-    gap: 16px;
+
+    margin-inline: -16px;
+
+    @media (width < 70rem) {
+      justify-content: space-between;
+    }
 
     img {
+      box-sizing: content-box;
+      padding: 16px;
+
       @media (hover: hover) {
         transition: var(--motion-duration-short3, 150ms)
           var(--motion-easing-emphasized-decelerate, ease-out);
-        transition-property: translate, filter;
+        transition-property: translate, filter, opacity;
 
         &:hover {
-          filter: drop-shadow(0px 8px #0004);
+          filter: drop-shadow(
+            0 8px rgb(from var(--theme-shadow, #000) r g b / 20%)
+          );
           translate: 0 -8px;
           /* Carefully extend hitbox to avoid CSS jitter bug */
           border-bottom: 8px solid transparent;
           margin-bottom: -8px;
         }
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover img:not(:hover) {
+        opacity: 0.5;
       }
     }
   }
@@ -181,7 +197,7 @@
 <p>
   Like a digital coloring book, I used to love recoloring sprites ripped from my
   favorite games. After playing Pokémon Crystal, I decided to recolor a few of
-  the 16x16 menu sprites.
+  the 16&times;16 menu sprites.
 </p>
 
 <div class="grid16x16">

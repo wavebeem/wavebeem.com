@@ -1,6 +1,7 @@
-import { markdownIt } from "./src/lib/markdown.js";
-import { compileCss } from "./src/lib/compileCss.js";
 import { compare } from "./src/lib/compare.js";
+import { compileCss } from "./src/lib/compileCss.js";
+import { unwrapHtml } from "./src/lib/html.js";
+import { markdownIt } from "./src/lib/markdown.js";
 
 export default function configureEleventy(eleventyConfig) {
   // TODO: Set default timezone when Eleventy 4 is out
@@ -13,16 +14,30 @@ export default function configureEleventy(eleventyConfig) {
     delimiters: "~~~eleventy-no-frontmatter~~~",
   });
 
-  eleventyConfig.addExtension("11ty.css", {
+  eleventyConfig.addExtension("html.js", {
+    key: "11ty.js",
+    compileOptions: {
+      permalink: "raw",
+    },
+    compile() {
+      return async function (data) {
+        return unwrapHtml(await this.defaultRenderer(data));
+      };
+    },
+  });
+  eleventyConfig.addTemplateFormats(["html.js"]);
+
+  eleventyConfig.addExtension("lightning.css", {
     outputFileExtension: "css",
     compile: compileCss,
     // avoids stale CSS on watch rebuilds (imports aren't tracked as deps)
     compileOptions: { cache: false },
   });
-  eleventyConfig.addTemplateFormats(["11ty.css"]);
+  eleventyConfig.addTemplateFormats(["lightning.css"]);
   eleventyConfig.ignores.add("src/_css/**");
   eleventyConfig.addWatchTarget("./src/_css/");
 
+  eleventyConfig.addWatchTarget("./src/static/");
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
   eleventyConfig.addPassthroughCopy("src/**/assets/**/*");
 

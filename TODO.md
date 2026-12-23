@@ -10,10 +10,6 @@ It seems to not be firing on Windows or something?
 
 Optimize resolution and colors.
 
-### Update brand image assets
-
-Logo and favicon and shit.
-
 ### Remap component names to better match M3
 
 This will make it easier to reference documentation.

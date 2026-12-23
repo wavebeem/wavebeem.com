@@ -1,5 +1,3 @@
-export const site = {
-  name: "wavebeem",
-  foundedYear: 2012,
-  buildDate: new Date(),
-};
+export const name = "wavebeem";
+export const foundedYear = 2012;
+export const buildDate = new Date();

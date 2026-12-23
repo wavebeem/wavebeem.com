@@ -1,5 +1,5 @@
 {
-  "layout": "post.11ty.js",
+  "layout": "post",
   "draft": true,
   "tags": "drafts"
 }
