@@ -96,7 +96,6 @@ article:where(.page) {
       font-size: var(--font-size-small);
       text-wrap: pretty;
       margin-top: -4px;
-      margin-inline: var(--rounded-xsmall);
     }
 
     figure[data-size="large"] {
@@ -105,8 +104,8 @@ article:where(.page) {
       }
 
       &:has(+ &) figcaption {
+        margin: 0;
         margin-bottom: 16px;
-        margin-top: 0px;
       }
     }
 

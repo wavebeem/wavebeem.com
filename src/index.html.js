@@ -145,6 +145,27 @@ export function render(data) {
           </figcaption>
         </figure>
 
+        <figure data-size="large">
+          <img
+            loading="lazy"
+            src="/projects/assets/color-combos.webp"
+            alt=""
+            width="1280"
+            height="1024"
+          />
+          <figcaption>
+            <div>
+              <strong>
+                <a href="https://color-combos.wavebeem.com">Color Combos</a>
+              </strong>
+            </div>
+            <div>
+              A simple but powerful color contrast checker, with support for
+              modern CSS color syntax and alpha channel.
+            </div>
+          </figcaption>
+        </figure>
+
         <p>
           <a class="button" href="/projects/">More projects &rarr;</a>
         </p>

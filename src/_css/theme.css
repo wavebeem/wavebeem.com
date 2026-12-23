@@ -51,7 +51,7 @@
 
   --theme-accent: var(--md-primary);
   --theme-accent2: var(--md-primary-fixed-dim);
-  --theme-accent3: var(--md-tertiary-container);
+  --theme-accent3: var(--md-secondary-container);
 
   --theme-logo-text: var(--md-on-background);
 
@@ -65,11 +65,11 @@
   --theme-border: var(--md-outline);
   --theme-border-faint: rgb(from var(--md-outline) r g b / 16%);
 
-  --theme-bullet-bg: var(--md-tertiary-container);
-  --theme-bullet-text: var(--md-on-tertiary-container);
+  --theme-bullet-bg: var(--md-secondary-container);
+  --theme-bullet-text: var(--md-on-secondary-container);
 
-  --theme-badge-bg: var(--md-surface-container-highest);
-  --theme-badge-text: var(--md-on-surface);
+  --theme-badge-bg: var(--md-secondary-container);
+  --theme-badge-text: var(--md-on-secondary-container);
 
   --theme-photo: light-dark(
     var(--md-primary-container),
