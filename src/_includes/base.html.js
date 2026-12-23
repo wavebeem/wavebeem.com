@@ -14,6 +14,7 @@ export function render(data) {
     <html lang="en-US">
       <head>
         <meta charset="UTF-8" />
+        <meta name="color-scheme" content="light dark" />
         <style>
           :root {
             --mask-wavy-h: ${maskWavyH};
@@ -21,9 +22,8 @@ export function render(data) {
             --mask-chevron-down: ${maskChevronDown};
           }
         </style>
-        <link rel="stylesheet" href="/base.css" media="not print" />
         <script src="/theme-init.js"></script>
-        <meta name="color-scheme" content="light dark" />
+        <link rel="stylesheet" href="/base.css" media="not print" />
         <link rel="me" href="https://cathode.church/@wavebeem" />
         <meta
           name="viewport"

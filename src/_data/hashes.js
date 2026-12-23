@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import crypto from "node:crypto";
 
 async function getHash(filename) {
-  const url = new URL(path.posix.join("../static", filename), import.meta.url);
+  const url = new URL(path.join("../static", filename), import.meta.url);
   const data = await fs.readFile(url);
   const params = new URLSearchParams({
     v: crypto.hash("sha256", data).slice(0, 8),
