@@ -34,14 +34,8 @@
 
   --theme-text: var(--md-on-surface);
 
-  --theme-infobox: light-dark(
-    var(--md-secondary-container),
-    var(--md-secondary-container)
-  );
-  --theme-infobox-text: light-dark(
-    var(--md-on-secondary-container),
-    var(--md-on-secondary-container)
-  );
+  --theme-infobox: var(--md-secondary-container);
+  --theme-infobox-text: var(--md-on-secondary-container);
   --theme-code: var(--md-surface-container-high);
 
   --theme-shadow: var(--md-shadow);
@@ -103,7 +97,7 @@
   /* M3: "on" color at varying opacity, 8% hover / 10% focus+press.
      Feels too dark though */
   --theme-hover: rgb(from currentColor r g b / 6%);
-  --theme-press: rgb(from currentColor r g b / 8%);
+  --theme-press: rgb(from currentColor r g b / 12%);
 
   --theme-focus-outline: 2px solid currentColor;
   --theme-focus-outline-offset: -4px;

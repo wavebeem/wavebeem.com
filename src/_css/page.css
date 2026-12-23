@@ -99,9 +99,15 @@ article:where(.page) {
       margin-inline: var(--rounded-xsmall);
     }
 
-    figure[data-size="large"] figcaption {
-      font-size: var(--font-size-base);
-      margin-top: 0;
+    figure[data-size="large"] {
+      figcaption {
+        font-size: var(--font-size-base);
+      }
+
+      &:has(+ &) figcaption {
+        margin-bottom: 16px;
+        margin-top: 0px;
+      }
     }
 
     blockquote,

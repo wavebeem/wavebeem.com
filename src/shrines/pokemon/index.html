@@ -14,7 +14,7 @@
       box-sizing: content-box;
       padding: 16px;
 
-      @media (hover: hover) {
+      @media (hover) {
         transition: var(--motion-duration-short3, 150ms)
           var(--motion-easing-emphasized-decelerate, ease-out);
         transition-property: translate, filter, opacity;
@@ -31,7 +31,7 @@
       }
     }
 
-    @media (hover: hover) {
+    @media (hover) {
       &:hover img:not(:hover) {
         opacity: 0.5;
       }

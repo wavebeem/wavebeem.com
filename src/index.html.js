@@ -10,11 +10,14 @@ export const data = {
 };
 
 export function render(data) {
-  const posts = data.collections.posts.slice(0, 3).map((entry) => ({
-    title: entry.data.title,
-    description: entry.data.description,
-    url: entry.url,
-  }));
+  const posts = data.collections.posts
+    .filter((entry) => !entry.data.tags.includes("skip-home"))
+    .slice(0, 3)
+    .map((entry) => ({
+      title: entry.data.title,
+      description: entry.data.description,
+      url: entry.url,
+    }));
 
   return html`
     <article class="page">
